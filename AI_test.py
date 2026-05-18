@@ -119,8 +119,12 @@ questions = {
 }
 
 # OPENAI with API_KEY
+# Load API key from environment variable
+# Set this in your .env file: OPENAI_API_KEY=your_actual_key_here
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
-OPENAI_API_KEY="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"
+if not OPENAI_API_KEY:
+    raise ValueError("OPENAI_API_KEY environment variable is not set. Please set it in your .env file or system environment.")
 
 client = OpenAI(api_key=OPENAI_API_KEY)
 
