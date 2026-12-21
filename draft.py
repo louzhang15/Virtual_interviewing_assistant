@@ -5,7 +5,9 @@
 from openai import OpenAI
 import playsound
 
-client = OpenAI(api_key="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")
+import os
+
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 response = "Hello"  #remove this
 
 response = client.audio.speech.create(
